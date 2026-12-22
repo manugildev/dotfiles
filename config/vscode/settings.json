@@ -152,17 +152,13 @@
     "apklab.jadxDirPath": "/Users/manuel.gil/.apklab/jadx-1.5.6",
     "apklab.smaliLspPath": "/Users/manuel.gil/.apklab/smali-lsp-1.5.0.jar",
     "cmake.configureOnOpen": true,
-    "csv.enabled": false,
+    "csv.enabled": true,
     "sqlite3-editor.ui.minimizePanel": true,
     "sqlite3-editor.ui.tableSelector.displayColumns": true,
 
     // ── Debug and security ──────────────────────────────────────────
     "debug.onTaskErrors": "showErrors",
     "security.workspace.trust.untrustedFiles": "open",
-    "workbench.editorAssociations": {
-        "*.csv": "default",
-        "*.tsv": "default",
-        "*.tab": "default",
-        "*.psv": "default"
-    }
+    "git.blame.editorDecoration.enabled": true,
+    "git.blame.statusBarItem.enabled": false
 }
