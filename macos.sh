@@ -20,6 +20,10 @@ defaults write com.apple.finder NewWindowTarget -string "PfHm"        # default:
 defaults write com.apple.finder NewWindowTargetPath -string "file://$HOME/"
 defaults write com.apple.finder FXDefaultSearchScope -string "SCcf"    # default: SCev (search This Mac)
 defaults write com.apple.finder DisableAllAnimations -bool true        # default: false
+defaults write com.apple.finder FXRemoveOldTrashItems -bool true       # default: false (delete items from Trash after 30 days)
+defaults write com.apple.finder ShowRecentTags -bool false             # default: true (recent tags in sidebar)
+defaults write com.apple.finder FXPreferredGroupBy -string "Kind"      # default: None
+defaults write com.apple.finder DesktopViewSettings -dict-add GroupBy -string "Kind"  # default: None (desktop items)
 defaults write NSGlobalDomain AppleShowAllExtensions -bool true        # default: false
 defaults write com.apple.desktopservices DSDontWriteNetworkStores -bool true  # no .DS_Store on network shares
 
@@ -31,6 +35,8 @@ defaults write com.apple.dock mru-spaces -bool false                   # default
 defaults write com.apple.dock show-recents -bool false                 # default: true
 defaults write com.apple.dock tilesize -int 41                         # default: 48
 defaults write com.apple.dock expose-group-apps -bool true             # default: false (group windows by app, recommended by AeroSpace)
+defaults write com.apple.dock persistent-apps -array                   # no pinned apps, only open apps show
+defaults write com.apple.dock persistent-others -array                 # no pinned folders (default: Downloads)
 
 # Desktop & Stage Manager
 defaults write com.apple.WindowManager EnableStandardClickToShowDesktop -bool false  # default: true (click wallpaper to reveal desktop)
@@ -58,14 +64,18 @@ disable_hotkey() {
     "<dict><key>enabled</key><false/><key>value</key><dict><key>parameters</key><array><integer>$2</integer><integer>$3</integer><integer>$4</integer></array><key>type</key><string>standard</string></dict></dict>"
 }
 disable_hotkey 28 51 20 1179648        # Save picture of screen as file (shift+cmd+3) - using Shottr
+disable_hotkey 29 51 20 1441792        # Copy picture of screen to clipboard (ctrl+shift+cmd+3)
 disable_hotkey 30 52 21 1179648        # Save picture of selected area as file (shift+cmd+4) - using Shottr
+disable_hotkey 31 52 21 1441792        # Copy picture of selected area to clipboard (ctrl+shift+cmd+4)
 disable_hotkey 32 65535 126 8650752    # Mission Control (ctrl+up)
 disable_hotkey 33 65535 125 8650752    # Application windows (ctrl+down)
 disable_hotkey 60 32 49 262144         # Select previous input source (ctrl+space)
 disable_hotkey 61 32 49 786432         # Select next input source (ctrl+opt+space)
 disable_hotkey 64 32 49 1048576        # Show Spotlight search (cmd+space) - using Raycast
+disable_hotkey 65 32 49 1572864        # Show Finder search window (opt+cmd+space)
 disable_hotkey 79 65535 123 8650752    # Move left a space (ctrl+left) - using AeroSpace
 disable_hotkey 81 65535 124 8650752    # Move right a space (ctrl+right) - using AeroSpace
+disable_hotkey 164 65535 65535 0       # Dictation
 
 # Services shortcuts (Keyboard Shortcuts > Services)
 defaults write pbs NSServicesStatus -dict-add \
